@@ -49,19 +49,28 @@
         .line-draw { width: 0; height: 2px; background: #00FF88; transition: width 1s ease-out; }
         .line-draw.active { width: 60px; }
         .text-gradient { background: linear-gradient(135deg, #00FF88 0%, #00cc6a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.1); opacity: 0.5; } }
-        .breathing { animation: breathe 6s ease-in-out infinite; }
+        
+        /* Breathing ambient light animation */
+        @keyframes breathe { 
+            0%, 100% { transform: scale(1); opacity: 0.3; } 
+            50% { transform: scale(1.1); opacity: 0.5; } 
+        }
+        .breathing { 
+            animation: breathe 6s ease-in-out infinite; 
+        }
     </style>
 </head>
 <body class="antialiased">
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10" id="navbar">
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Fixed Logo without gap: AG. -->
             <a href="#" onclick="event.preventDefault(); scrollToTop();" class="font-display font-bold text-xl text-white cursor-pointer hover:text-neon transition-colors">
                 AG<span class="text-neon">.</span>
             </a>
             <div class="hidden md:flex space-x-8">
                 <a href="#about" class="text-sm text-gray-400 hover:text-neon transition-colors">About</a>
                 <a href="#experience" class="text-sm text-gray-400 hover:text-neon transition-colors">Experience</a>
+                <a href="#services" class="text-sm text-gray-400 hover:text-neon transition-colors">Services</a>
                 <a href="#results" class="text-sm text-gray-400 hover:text-neon transition-colors">Results</a>
                 <a href="#skills" class="text-sm text-gray-400 hover:text-neon transition-colors">Skills</a>
                 <a href="#contact" class="text-sm text-gray-400 hover:text-neon transition-colors">Contact</a>
@@ -74,16 +83,21 @@
             <div class="px-6 py-4 space-y-3">
                 <a href="#about" class="block text-gray-300 hover:text-[#00FF88] py-2">About</a>
                 <a href="#experience" class="block text-gray-300 hover:text-[#00FF88] py-2">Experience</a>
+                <a href="#services" class="block text-gray-300 hover:text-[#00FF88] py-2">Services</a>
                 <a href="#results" class="block text-gray-300 hover:text-[#00FF88] py-2">Results</a>
+                <a href="#skills" class="block text-gray-300 hover:text-[#00FF88] py-2">Skills</a>
                 <a href="#contact" class="block text-[#00FF88] py-2">Contact</a>
             </div>
         </div>
     </nav>
 
     <section class="relative min-h-screen flex items-center justify-center pt-20 pb-10 px-6 overflow-hidden">
+        <!-- Background with breathing lights and check pattern -->
         <div class="absolute inset-0 z-0">
+            <!-- Ambient lights -->
             <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00FF88]/20 rounded-full blur-[120px] breathing"></div>
             <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#00FF88]/10 rounded-full blur-[100px] breathing" style="animation-delay: 2s;"></div>
+            <!-- Check/Grid pattern -->
             <div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,136,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,136,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         </div>
 
@@ -94,16 +108,16 @@
                 <span class="text-gradient">GUPTA</span>
             </h1>
             <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 reveal font-mono" style="transition-delay: 200ms;">
-                E-commerce Ops · Shopify Development · Performance Marketing
+                E-commerce Ops · Shopify/WordPress Dev · Performance Marketing
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal" style="transition-delay: 300ms;">
                 <a href="#experience" class="px-8 py-3 bg-[#00FF88] text-black font-bold rounded-full hover:opacity-90 transition-opacity flex items-center gap-2 shadow-[0_0_20px_rgba(0,255,136,0.3)]">
                     View Work
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
                 </a>
-                <a href="https://drive.google.com/drive/folders/1JUtsRQCB-vxW6zLLMd_K6OF8q9Mjhig6?usp=drive_link" target="_blank" class="px-8 py-3 border border-[#00FF88] text-[#00FF88] rounded-full hover:bg-[#00FF88]/10 transition-colors flex items-center gap-2">
-                    Projects
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <a href="#services" class="px-8 py-3 border border-[#00FF88] text-[#00FF88] rounded-full hover:bg-[#00FF88]/10 transition-colors flex items-center gap-2">
+                    Services
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-3xl mx-auto reveal" style="transition-delay: 400ms;">
@@ -136,7 +150,7 @@
                     <div class="line-draw mb-6"></div>
                     <div class="space-y-4 text-gray-300 leading-relaxed">
                         <p>Results-driven Digital Marketing & E-commerce Specialist with proven expertise in transforming limited budgets into substantial revenue. At <strong class="text-[#00FF88]">Arista Vault</strong> (Shark Tank approved), I orchestrated campaigns that drove <span class="text-[#00FF88] font-semibold">₹1.26L in just 16 days</span>.</p>
-                        <p>My approach combines data-driven SEO strategies with creative content execution across Amazon, Myntra, TataCliq, and ONDC. I optimize every touchpoint for conversion, from GS1 barcode implementation to A+ content creation.</p>
+                        <p>My approach combines data-driven SEO strategies with creative content execution across Amazon, Myntra, TataCliq, and ONDC. I specialize in high-converting e-commerce development and strategic WhatsApp marketing automation.</p>
                     </div>
                     <div class="mt-8 flex flex-wrap gap-6 text-sm text-gray-400">
                         <div class="flex items-center gap-2">
@@ -164,9 +178,9 @@
                                 <div class="text-xs text-gray-500 mt-1">Marketplace Ops</div>
                             </div>
                             <div class="p-4 bg-black/50 rounded-xl text-center border border-white/5 hover:border-[#00FF88]/30 transition-all hover:-translate-y-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                                <div class="font-bold">Social</div>
-                                <div class="text-xs text-gray-500 mt-1">Content Strategy</div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                <div class="font-bold">Web Dev</div>
+                                <div class="text-xs text-gray-500 mt-1">Shopify/WP</div>
                             </div>
                             <div class="p-4 bg-black/50 rounded-xl text-center border border-white/5 hover:border-[#00FF88]/30 transition-all hover:-translate-y-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -263,10 +277,149 @@
         </div>
     </section>
 
-    <section id="results" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
+    <section id="services" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 text-center reveal">
+                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">03 / Services</p>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white">What I Do</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Comprehensive digital solutions from marketing automation to full-scale e-commerce development</p>
+                <div class="line-draw mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Marketing Automation -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">WhatsApp & Email Marketing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Kwik Engage automation, campaign orchestration, and cart recovery sequences that drove ₹2.4L in personal follow-ups.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Kwik Engage Management</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Template Design</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Cart Abandonment Recovery</li>
+                    </ul>
+                </div>
+
+                <!-- SEO -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">SEO & Organic Growth</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Keyword research, affiliate marketing strategies, and backlink building that improved organic visibility across platforms.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Keyword Research</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Affiliate Marketing</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>GS1 Barcode Management</li>
+                    </ul>
+                </div>
+
+                <!-- Performance Marketing -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Performance Marketing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Google & Meta Ads management with performance analysis, budget optimization, and 7x ROAS achievement.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Google Ads</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Meta/Facebook Ads</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Performance Analysis</li>
+                    </ul>
+                </div>
+
+                <!-- E-commerce Management -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Marketplace Management</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">End-to-end operations across Amazon, Myntra, TataCliq, ONDC, JioMart including listings, pricing, and inventory.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Amazon A+ Content</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Myntra Listing Optimization</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Return Reduction Strategies</li>
+                    </ul>
+                </div>
+
+                <!-- Quick Commerce -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Quick Commerce Integration</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Brand onboarding and backend process management for Zepto, Swiggy Instamart, Blinkit, and BigBasket.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Zepto & Blinkit Onboarding</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Inventory Management</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Swiggy Instamart Ops</li>
+                    </ul>
+                </div>
+
+                <!-- Influencer & Partnerships -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Influencer & Partnerships</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Strategic partnership development (Epik, CheQ), influencer outreach, and agency coordination for brand growth.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Influencer Research</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Partnership Management</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Reporting & Coordination</li>
+                    </ul>
+                </div>
+
+                <!-- Shopify Development -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Shopify Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Custom Shopify store setup, theme customization, product optimization, and conversion-focused design.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Store Setup & Configuration</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Theme Customization</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Payment Gateway Integration</li>
+                    </ul>
+                </div>
+
+                <!-- WordPress Development -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">WordPress Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Custom WordPress websites with SEO optimization, responsive design, and easy content management.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Custom Themes</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>SEO Optimization</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Plugin Integration</li>
+                    </ul>
+                </div>
+
+                <!-- CV Portfolio -->
+                <div class="service-card p-6 rounded-2xl reveal group hover:-translate-y-2 transition-all duration-300" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#00FF88]/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#00FF88]"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">CV Portfolio Websites</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Stunning professional portfolio websites like this one, with modern animations and mobile-responsive design.</p>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Modern Animations</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Mobile Responsive</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#00FF88] rounded-full"></span>Fast Loading</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="py-20 md:py-32 px-6 relative z-10">
         <div class="max-w-6xl mx-auto">
             <div class="mb-12 text-center reveal">
-                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">03 / Results</p>
+                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">04 / Results</p>
                 <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Impact Metrics</h2>
                 <div class="line-draw mx-auto mt-4"></div>
             </div>
@@ -317,11 +470,11 @@
         </div>
     </section>
 
-    <section id="skills" class="py-20 md:py-32 px-6 relative z-10">
+    <section id="skills" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
         <div class="max-w-6xl mx-auto">
             <div class="grid md:grid-cols-2 gap-12 md:gap-20">
                 <div class="reveal">
-                    <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">04 / Skills</p>
+                    <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">05 / Skills</p>
                     <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6">Technical Arsenal</h2>
                     <div class="line-draw mb-8"></div>
                     <div class="space-y-6">
@@ -345,6 +498,15 @@
                         </div>
                         <div>
                             <div class="flex justify-between mb-2 text-sm">
+                                <span class="text-white">Web Development (Shopify/WordPress)</span>
+                                <span class="text-[#00FF88]">88%</span>
+                            </div>
+                            <div class="h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                                <div class="h-full bg-[#00FF88] skill-fill" data-width="88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
                                 <span class="text-white">Paid Advertising</span>
                                 <span class="text-[#00FF88]">85%</span>
                             </div>
@@ -354,7 +516,7 @@
                         </div>
                         <div>
                             <div class="flex justify-between mb-2 text-sm">
-                                <span class="text-white">Content Creation</span>
+                                <span class="text-white">WhatsApp Marketing</span>
                                 <span class="text-[#00FF88]">92%</span>
                             </div>
                             <div class="h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
@@ -370,8 +532,11 @@
                         <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">SEMrush</span>
                         <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Meta Ads</span>
                         <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Shopify</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">WordPress</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Kwik Engage</span>
                         <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Amazon Seller</span>
                         <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Canva</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Screaming Frog</span>
                         <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">GS1 Systems</span>
                     </div>
                     <div class="p-6 bg-[#00FF88]/5 rounded-xl border border-[#00FF88]/10">
@@ -390,12 +555,12 @@
         </div>
     </section>
 
-    <section id="contact" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
+    <section id="contact" class="py-20 md:py-32 px-6 relative z-10">
         <div class="max-w-3xl mx-auto text-center">
             <div class="reveal">
-                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">05 / Contact</p>
+                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">06 / Contact</p>
                 <h2 class="font-display font-bold text-5xl md:text-6xl text-white mb-6">Let's Build Something Big</h2>
-                <p class="text-gray-400 text-lg mb-12">Open for full-time roles, consulting, and growth partnerships.</p>
+                <p class="text-gray-400 text-lg mb-12">Open for full-time roles, consulting, and growth partnerships. Need a website? Let's talk.</p>
             </div>
             <div class="grid md:grid-cols-2 gap-6 mb-12 reveal">
                 <a href="mailto:guptabhinav333@gmail.com" class="group p-6 bg-[#0a0a0a] rounded-xl border border-white/10 hover:border-[#00FF88]/50 transition-all hover:-translate-y-1">
@@ -416,15 +581,12 @@
                 <a href="#" class="p-3 bg-[#0a0a0a] rounded-full border border-white/10 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                 </a>
-                <a href="https://drive.google.com/drive/folders/1JUtsRQCB-vxW6zLLMd_K6OF8q9Mjhig6?usp=drive_link" target="_blank" class="p-3 bg-[#0a0a0a] rounded-full border border-white/10 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                </a>
             </div>
         </div>
     </section>
 
     <footer class="py-8 border-t border-white/10 text-center text-gray-500 text-sm bg-black relative z-10">
-        <p>© 2025 Abhinav Gupta. <span class="text-[#00FF88]">Built with precision.</span></p>
+        <p>&copy; 2026 <span class="text-[#00FF88] font-bold tracking-wider">ABHINAV GUPTA</span>. All Rights Reserved.</p>
     </footer>
 
     <script>
