@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhinav Gupta | Digital Growth Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: '#00FF88',
+                        dark: '#000000',
+                        surface: '#0a0a0a',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000000; color: #ffffff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #00FF88; border-radius: 4px; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .hover-card { transition: all 0.3s ease; border: 1px solid rgba(0, 255, 136, 0.1); }
+        .hover-card:hover { transform: translateY(-5px); border-color: rgba(0, 255, 136, 0.5); box-shadow: 0 10px 40px -10px rgba(0, 255, 136, 0.15); }
+        .neon-text { color: #00FF88; }
+        .neon-bg { background-color: #00FF88; color: #000000; }
+        .skill-fill { width: 0; transition: width 1.5s ease-out; }
+        .line-draw { width: 0; height: 2px; background: #00FF88; transition: width 1s ease-out; }
+        .line-draw.active { width: 60px; }
+        .text-gradient { background: linear-gradient(135deg, #00FF88 0%, #00cc6a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.1); opacity: 0.5; } }
+        .breathing { animation: breathe 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased">
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" onclick="event.preventDefault(); scrollToTop();" class="font-display font-bold text-xl text-white cursor-pointer hover:text-neon transition-colors">
+                AG<span class="text-neon">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-sm text-gray-400 hover:text-neon transition-colors">About</a>
+                <a href="#experience" class="text-sm text-gray-400 hover:text-neon transition-colors">Experience</a>
+                <a href="#results" class="text-sm text-gray-400 hover:text-neon transition-colors">Results</a>
+                <a href="#skills" class="text-sm text-gray-400 hover:text-neon transition-colors">Skills</a>
+                <a href="#contact" class="text-sm text-gray-400 hover:text-neon transition-colors">Contact</a>
+            </div>
+            <button class="md:hidden text-white" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-[#0a0a0a] border-b border-white/10">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#about" class="block text-gray-300 hover:text-[#00FF88] py-2">About</a>
+                <a href="#experience" class="block text-gray-300 hover:text-[#00FF88] py-2">Experience</a>
+                <a href="#results" class="block text-gray-300 hover:text-[#00FF88] py-2">Results</a>
+                <a href="#contact" class="block text-[#00FF88] py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-10 px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00FF88]/20 rounded-full blur-[120px] breathing"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#00FF88]/10 rounded-full blur-[100px] breathing" style="animation-delay: 2s;"></div>
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,136,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,136,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <p class="text-[#00FF88] text-sm tracking-widest uppercase mb-4 font-medium reveal">Digital Marketing & E-commerce</p>
+            <h1 class="font-display font-bold text-6xl md:text-8xl text-white mb-6 leading-none reveal" style="transition-delay: 100ms;">
+                ABHINAV<br>
+                <span class="text-gradient">GUPTA</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 reveal font-mono" style="transition-delay: 200ms;">
+                E-commerce Ops · Shopify Development · Performance Marketing
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal" style="transition-delay: 300ms;">
+                <a href="#experience" class="px-8 py-3 bg-[#00FF88] text-black font-bold rounded-full hover:opacity-90 transition-opacity flex items-center gap-2 shadow-[0_0_20px_rgba(0,255,136,0.3)]">
+                    View Work
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1JUtsRQCB-vxW6zLLMd_K6OF8q9Mjhig6?usp=drive_link" target="_blank" class="px-8 py-3 border border-[#00FF88] text-[#00FF88] rounded-full hover:bg-[#00FF88]/10 transition-colors flex items-center gap-2">
+                    Projects
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-3xl mx-auto reveal" style="transition-delay: 400ms;">
+                <div class="p-4 bg-black/40 backdrop-blur-sm rounded-xl border border-white/10 hover:border-[#00FF88]/30 transition-colors">
+                    <div class="text-2xl md:text-3xl font-display font-bold text-[#00FF88] metric-number" data-target="3.5" data-prefix="₹" data-suffix="L">₹0</div>
+                    <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Revenue</div>
+                </div>
+                <div class="p-4 bg-black/40 backdrop-blur-sm rounded-xl border border-white/10 hover:border-[#00FF88]/30 transition-colors">
+                    <div class="text-2xl md:text-3xl font-display font-bold text-[#00FF88] metric-number" data-target="7" data-suffix="x">0x</div>
+                    <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">ROAS</div>
+                </div>
+                <div class="p-4 bg-black/40 backdrop-blur-sm rounded-xl border border-white/10 hover:border-[#00FF88]/30 transition-colors">
+                    <div class="text-2xl md:text-3xl font-display font-bold text-[#00FF88]">5+</div>
+                    <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Markets</div>
+                </div>
+                <div class="p-4 bg-black/40 backdrop-blur-sm rounded-xl border border-white/10 hover:border-[#00FF88]/30 transition-colors">
+                    <div class="text-2xl md:text-3xl font-display font-bold text-[#00FF88] metric-number" data-target="94" data-suffix="%">0%</div>
+                    <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+                <div class="order-2 md:order-1 reveal">
+                    <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">01 / About</p>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6">Growth-Driven Digital Architect</h2>
+                    <div class="line-draw mb-6"></div>
+                    <div class="space-y-4 text-gray-300 leading-relaxed">
+                        <p>Results-driven Digital Marketing & E-commerce Specialist with proven expertise in transforming limited budgets into substantial revenue. At <strong class="text-[#00FF88]">Arista Vault</strong> (Shark Tank approved), I orchestrated campaigns that drove <span class="text-[#00FF88] font-semibold">₹1.26L in just 16 days</span>.</p>
+                        <p>My approach combines data-driven SEO strategies with creative content execution across Amazon, Myntra, TataCliq, and ONDC. I optimize every touchpoint for conversion, from GS1 barcode implementation to A+ content creation.</p>
+                    </div>
+                    <div class="mt-8 flex flex-wrap gap-6 text-sm text-gray-400">
+                        <div class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#00FF88]"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Delhi, India
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#00FF88]"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            Available for Work
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 reveal">
+                    <div class="bg-[#0a0a0a] p-6 rounded-2xl border border-white/10 relative overflow-hidden">
+                        <div class="absolute -top-20 -right-20 w-40 h-40 bg-[#00FF88]/10 rounded-full blur-[60px]"></div>
+                        <div class="relative z-10 grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-black/50 rounded-xl text-center border border-white/5 hover:border-[#00FF88]/30 transition-all hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                <div class="font-bold">SEO</div>
+                                <div class="text-xs text-gray-500 mt-1">Organic Growth</div>
+                            </div>
+                            <div class="p-4 bg-black/50 rounded-xl text-center border border-white/5 hover:border-[#00FF88]/30 transition-all hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                                <div class="font-bold">E-com</div>
+                                <div class="text-xs text-gray-500 mt-1">Marketplace Ops</div>
+                            </div>
+                            <div class="p-4 bg-black/50 rounded-xl text-center border border-white/5 hover:border-[#00FF88]/30 transition-all hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                <div class="font-bold">Social</div>
+                                <div class="text-xs text-gray-500 mt-1">Content Strategy</div>
+                            </div>
+                            <div class="p-4 bg-black/50 rounded-xl text-center border border-white/5 hover:border-[#00FF88]/30 transition-all hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <div class="font-bold">Email</div>
+                                <div class="text-xs text-gray-500 mt-1">Automation</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-[#00FF88]/5 rounded-lg border border-[#00FF88]/20">
+                            <div class="flex justify-between items-center mb-2 text-sm">
+                                <span>Campaign Success Rate</span>
+                                <span class="text-[#00FF88] font-bold">94%</span>
+                            </div>
+                            <div class="w-full bg-black rounded-full h-2">
+                                <div class="bg-[#00FF88] h-2 rounded-full skill-fill shadow-[0_0_10px_rgba(0,255,136,0.5)]" data-width="94%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-20 md:py-32 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12 reveal">
+                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">02 / Experience</p>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Work History</h2>
+                <div class="line-draw mt-4"></div>
+            </div>
+            <div class="space-y-8">
+                <div class="hover-card bg-[#0a0a0a] p-6 md:p-8 rounded-2xl reveal">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between mb-4 gap-4">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white mb-1">Digital Marketing Executive</h3>
+                            <p class="text-[#00FF88] font-medium text-lg">Arista Vault <span class="text-gray-500 text-sm ml-2">(Shark Tank Approved)</span></p>
+                        </div>
+                        <div class="text-left md:text-right shrink-0">
+                            <p class="text-gray-400 text-sm">Dec 2024 — Dec 2025</p>
+                            <p class="text-gray-500 text-xs">Delhi, India</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-[#00FF88] rounded-full mt-1.5 shrink-0"></span><span>Drove <strong class="text-[#00FF88]">₹1.26L sales in 16 days</strong> via WhatsApp campaign</span></li>
+                            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-[#00FF88] rounded-full mt-1.5 shrink-0"></span><span>Achieved <strong class="text-[#00FF88]">₹3.5L total sales</strong> with ₹50K budget</span></li>
+                        </ul>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-[#00FF88] rounded-full mt-1.5 shrink-0"></span><span>Managed Amazon, Myntra, TataCliq, ONDC operations</span></li>
+                            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-[#00FF88] rounded-full mt-1.5 shrink-0"></span><span>10% organic Instagram growth via data-driven content</span></li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">WhatsApp Marketing</span>
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">Amazon A+</span>
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">Meta Ads</span>
+                    </div>
+                </div>
+                <div class="hover-card bg-[#0a0a0a] p-6 md:p-8 rounded-2xl reveal">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between mb-4 gap-4">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white mb-1">Co-Founder</h3>
+                            <p class="text-[#00FF88] font-medium text-lg">Quilmysite</p>
+                        </div>
+                        <div class="text-left md:text-right shrink-0">
+                            <p class="text-gray-400 text-sm">Dec 2023 — April 2025</p>
+                            <p class="text-gray-500 text-xs">Delhi, India</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-gray-300 text-sm mb-4">
+                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-[#00FF88] rounded-full mt-1.5 shrink-0"></span><span>Built brand presence across 5+ social platforms with consistent engagement growth</span></li>
+                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-[#00FF88] rounded-full mt-1.5 shrink-0"></span><span>Optimized Google My Business for local SEO visibility</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">Meta Ads</span>
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">Local SEO</span>
+                    </div>
+                </div>
+                <div class="hover-card bg-[#0a0a0a]/50 p-6 md:p-8 rounded-2xl border border-white/5 reveal">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between mb-4 gap-4">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white mb-1">Business Development Executive</h3>
+                            <p class="text-gray-400 font-medium text-lg">Credflow</p>
+                        </div>
+                        <div class="text-left md:text-right shrink-0">
+                            <p class="text-gray-400 text-sm">Aug 2023 — Oct 2023</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">+2% Sales Growth</span>
+                        <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-full text-xs text-gray-400">+4% Retention</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12 text-center reveal">
+                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">03 / Results</p>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Impact Metrics</h2>
+                <div class="line-draw mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="hover-card bg-[#0a0a0a] p-8 rounded-2xl text-center reveal relative overflow-hidden">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-[#00FF88]/10 rounded-full blur-[50px]"></div>
+                    <div class="relative z-10">
+                        <div class="text-5xl md:text-6xl font-display font-bold text-gradient mb-2 metric-number" data-target="3.5" data-prefix="₹" data-suffix="L+">₹0</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Revenue Generated</h3>
+                        <p class="text-gray-400 text-sm">Total e-commerce sales with optimized ad spend</p>
+                    </div>
+                </div>
+                <div class="hover-card bg-[#0a0a0a] p-8 rounded-2xl text-center reveal relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-[#00FF88]/10 rounded-full blur-[50px]"></div>
+                    <div class="relative z-10">
+                        <div class="text-5xl md:text-6xl font-display font-bold text-gradient mb-2 metric-number" data-target="1.26" data-prefix="₹" data-suffix="L">₹0</div>
+                        <h3 class="text-xl font-bold text-white mb-2">16-Day Campaign</h3>
+                        <p class="text-gray-400 text-sm">Father's Day WhatsApp marketing velocity</p>
+                    </div>
+                </div>
+                <div class="hover-card bg-[#0a0a0a] p-8 rounded-2xl text-center reveal relative overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-[#00FF88]/10 rounded-full blur-[50px]"></div>
+                    <div class="relative z-10">
+                        <div class="text-5xl md:text-6xl font-display font-bold text-gradient mb-2 metric-number" data-target="2.4" data-prefix="₹" data-suffix="L">₹0</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Cart Recovery</h3>
+                        <p class="text-gray-400 text-sm">Upsold via personal follow-up strategies</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="p-4 bg-[#0a0a0a] rounded-xl border border-white/5 text-center hover:border-[#00FF88]/30 transition-colors hover:-translate-y-1 duration-300">
+                    <div class="font-bold text-lg text-white">Amazon</div>
+                    <div class="text-xs text-gray-500 mt-1">A+ Content</div>
+                </div>
+                <div class="p-4 bg-[#0a0a0a] rounded-xl border border-white/5 text-center hover:border-[#00FF88]/30 transition-colors hover:-translate-y-1 duration-300">
+                    <div class="font-bold text-lg text-white">Myntra</div>
+                    <div class="text-xs text-gray-500 mt-1">Listing Opt.</div>
+                </div>
+                <div class="p-4 bg-[#0a0a0a] rounded-xl border border-white/5 text-center hover:border-[#00FF88]/30 transition-colors hover:-translate-y-1 duration-300">
+                    <div class="font-bold text-lg text-white">ONDC</div>
+                    <div class="text-xs text-gray-500 mt-1">Network Part.</div>
+                </div>
+                <div class="p-4 bg-[#0a0a0a] rounded-xl border border-white/5 text-center hover:border-[#00FF88]/30 transition-colors hover:-translate-y-1 duration-300">
+                    <div class="font-bold text-lg text-white">Quick Com</div>
+                    <div class="text-xs text-gray-500 mt-1">Zepto/Blinkit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 md:py-32 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-20">
+                <div class="reveal">
+                    <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">04 / Skills</p>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6">Technical Arsenal</h2>
+                    <div class="line-draw mb-8"></div>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span class="text-white">SEO & Analytics</span>
+                                <span class="text-[#00FF88]">95%</span>
+                            </div>
+                            <div class="h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                                <div class="h-full bg-[#00FF88] skill-fill" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span class="text-white">E-commerce Operations</span>
+                                <span class="text-[#00FF88]">90%</span>
+                            </div>
+                            <div class="h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                                <div class="h-full bg-[#00FF88] skill-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span class="text-white">Paid Advertising</span>
+                                <span class="text-[#00FF88]">85%</span>
+                            </div>
+                            <div class="h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                                <div class="h-full bg-[#00FF88] skill-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span class="text-white">Content Creation</span>
+                                <span class="text-[#00FF88]">92%</span>
+                            </div>
+                            <div class="h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                                <div class="h-full bg-[#00FF88] skill-fill" data-width="92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <h3 class="font-display font-bold text-2xl text-white mb-6">Tools & Platforms</h3>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Google Analytics</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">SEMrush</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Meta Ads</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Shopify</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Amazon Seller</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">Canva</span>
+                        <span class="px-4 py-2 bg-[#0a0a0a] border border-white/10 rounded-full text-sm text-gray-300 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors cursor-default">GS1 Systems</span>
+                    </div>
+                    <div class="p-6 bg-[#00FF88]/5 rounded-xl border border-[#00FF88]/10">
+                        <h4 class="font-bold text-white mb-3 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00FF88]"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                            Certifications
+                        </h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li>• Google Ads Display Certification</li>
+                            <li>• Search Engine Optimization (SEO) Certification</li>
+                            <li>• Swayam: Marketing & Consumer Behavior</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 md:py-32 px-6 bg-[#0a0a0a]/30 relative z-10">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="reveal">
+                <p class="text-[#00FF88] text-sm font-medium tracking-wider uppercase mb-2">05 / Contact</p>
+                <h2 class="font-display font-bold text-5xl md:text-6xl text-white mb-6">Let's Build Something Big</h2>
+                <p class="text-gray-400 text-lg mb-12">Open for full-time roles, consulting, and growth partnerships.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mb-12 reveal">
+                <a href="mailto:guptabhinav333@gmail.com" class="group p-6 bg-[#0a0a0a] rounded-xl border border-white/10 hover:border-[#00FF88]/50 transition-all hover:-translate-y-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-3 group-hover:scale-110 transition-transform"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <div class="font-bold text-white mb-1">Email</div>
+                    <div class="text-sm text-gray-400">guptabhinav333@gmail.com</div>
+                </a>
+                <a href="tel:+918287605035" class="group p-6 bg-[#0a0a0a] rounded-xl border border-white/10 hover:border-[#00FF88]/50 transition-all hover:-translate-y-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-[#00FF88] mx-auto mb-3 group-hover:scale-110 transition-transform"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <div class="font-bold text-white mb-1">Phone</div>
+                    <div class="text-sm text-gray-400">+91 82876 05035</div>
+                </a>
+            </div>
+            <div class="flex justify-center gap-4 reveal">
+                <a href="#" class="p-3 bg-[#0a0a0a] rounded-full border border-white/10 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="#" class="p-3 bg-[#0a0a0a] rounded-full border border-white/10 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1JUtsRQCB-vxW6zLLMd_K6OF8q9Mjhig6?usp=drive_link" target="_blank" class="p-3 bg-[#0a0a0a] rounded-full border border-white/10 hover:border-[#00FF88] hover:text-[#00FF88] transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-white/10 text-center text-gray-500 text-sm bg-black relative z-10">
+        <p>© 2025 Abhinav Gupta. <span class="text-[#00FF88]">Built with precision.</span></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('.skill-fill')) {
+                        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                    if (entry.target.querySelector('.line-draw')) {
+                        entry.target.querySelector('.line-draw').classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        
+        const animateValue = (obj, start, end, duration, prefix = '', suffix = '') => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = (progress * (end - start) + start).toFixed(1);
+                obj.innerHTML = prefix + value + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const target = parseFloat(entry.target.getAttribute('data-target'));
+                    const prefix = entry.target.getAttribute('data-prefix') || '';
+                    const suffix = entry.target.getAttribute('data-suffix') || '';
+                    animateValue(entry.target, 0, target, 2000, prefix, suffix);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.metric-number').forEach((el) => counterObserver.observe(el));
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('onclick')) return;
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
